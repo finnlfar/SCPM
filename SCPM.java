@@ -3,7 +3,7 @@ import java.util.ArrayList;
 
 //this is the class which is used to make the user password entry objects. They can add the website, UnP and store it in an array.
 
-class passwordEntry {
+ class passwordEntry {
     String website;
     String username;
     String password;
@@ -17,7 +17,7 @@ class passwordEntry {
     }
 
 }
-
+// Super Cool Password Manager
 public class SCPM {
 
     // this method is used to check the strength of the password, it will evaluate
@@ -29,6 +29,22 @@ public class SCPM {
     // static variable - used to store all password entries for the program. Needs
     // to be static so addpassword can see it.
     static ArrayList<passwordEntry> passwordList = new ArrayList<>();
+
+    // uses a for loop to loop through the arraylist and display all entries
+    public static void viewPassword() {
+        if (passwordList.isEmpty()) {
+            System.out.println("No passwords stored");
+            return;
+        }
+
+        for (passwordEntry entry : passwordList) {
+            System.out.println("Website: " + entry.website);
+            System.out.println("Username: " + entry.username);
+            System.out.println("Password: " + entry.password);
+            System.out.println();
+        }
+
+    }
 
     public static void addPassword(Scanner scanner) {
         // website user input
@@ -119,7 +135,7 @@ public class SCPM {
         int choice;
         do {
             System.out.println(
-                    "Welcome to SCPM, Please choose an option: 1. Check Password Strength 2. Add a password entry 3. Exit");
+                    "Welcome to SCPM, Please choose an option: 1. Check Password Strength 2. Add a password entry 3. View current passwords 4. Exit");
             choice = scanner.nextInt();
             scanner.nextLine(); // Consume the newline character
 
@@ -131,12 +147,14 @@ public class SCPM {
                     addPassword(scanner);
                     break;
                 case 3:
-                    System.out.println("Goodbye");
+                    viewPassword();
                     break;
+                case 4:
+                    System.out.println("Goodbye.");
                 default:
                     System.out.println("Invalid option. Please try again.");
             }
-        } while (choice != 3);
+        } while (choice != 4);
 
     }
 }
