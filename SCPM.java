@@ -1,22 +1,7 @@
 import java.util.Scanner;
 import java.util.ArrayList;
 
-//this is the class which is used to make the user password entry objects. They can add the website, UnP and store it in an array.
 
- class passwordEntry {
-    String website;
-    String username;
-    String password;
-
-    // constructor
-    public passwordEntry(String website, String username, String password) {
-        this.website = website;
-        this.username = username;
-        this.password = password;
-
-    }
-
-}
 // Super Cool Password Manager
 public class SCPM {
 
@@ -38,9 +23,9 @@ public class SCPM {
         }
 
         for (passwordEntry entry : passwordList) {
-            System.out.println("Website: " + entry.website);
-            System.out.println("Username: " + entry.username);
-            System.out.println("Password: " + entry.password);
+            System.out.println("Website: " + entry.getWebsite());
+            System.out.println("Username: " + entry.getUsername());
+            System.out.println("Password: " + entry.getPassword());
             System.out.println();
         }
 
@@ -65,7 +50,7 @@ public class SCPM {
         // Stores new object in arraylist
         passwordList.add(newEntry);
 
-        System.out.println("Password for " + newEntry.website + " saved successfully.");
+        System.out.println("Password for " + newEntry.getWebsite() + " saved successfully.");
     }
 
     public static void strengthChecker(Scanner scanner) {
@@ -90,6 +75,7 @@ public class SCPM {
         boolean hasUppercase = false;
         boolean hasLowercase = false;
         boolean hasDigit = false;
+        boolean hasSpecialCharacter = false;
 
         // checks each character in the password entered and looks for upper case and
         // special characters (numbers, etc)
@@ -104,6 +90,9 @@ public class SCPM {
             if (Character.isDigit(currentChar)) {
                 hasDigit = true;
             }
+            if (!Character.isLetterOrDigit(currentChar)) {
+                hasSpecialCharacter = true;
+            }
 
         }
 
@@ -117,6 +106,9 @@ public class SCPM {
             strengthScore++;
         }
         if (hasDigit) {
+            strengthScore++;
+        }
+        if (hasSpecialCharacter) {
             strengthScore++;
         }
 
@@ -151,6 +143,7 @@ public class SCPM {
                     break;
                 case 4:
                     System.out.println("Goodbye.");
+                    break;
                 default:
                     System.out.println("Invalid option. Please try again.");
             }
