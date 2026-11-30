@@ -1,9 +1,12 @@
 import java.util.Scanner;
 import java.util.ArrayList;
 
-
 // Super Cool Password Manager
 public class SCPM {
+
+    // Constant variable for initial log in. is a constant varaible to remove
+    // possibility of password being overwritten.
+    private static final String AdminPassword = "H8lL0WorLD.";
 
     // this method is used to check the strength of the password, it will evaluate
     // the passwords length and complexity. Each check will score either a 1 or a 0,
@@ -31,6 +34,7 @@ public class SCPM {
 
     }
 
+    // method where you add the password to an Arraylist
     public static void addPassword(Scanner scanner) {
         // website user input
         System.out.println("Please enter the website you wish to store your login:");
@@ -53,6 +57,7 @@ public class SCPM {
         System.out.println("Password for " + newEntry.getWebsite() + " saved successfully.");
     }
 
+    // method where you input a password and it will evaluate its strength
     public static void strengthChecker(Scanner scanner) {
 
         String password;
@@ -122,14 +127,47 @@ public class SCPM {
 
     }
 
+    // A password managers inherent quality should be security, adding at the very
+    // least a password is a form of authentication via a possession factor.
+    public static boolean authenticate(Scanner scanner) {
+
+        String enteredPassword;
+
+        System.out.println("Hello Admin, please enter your password");
+        enteredPassword = scanner.nextLine();
+
+        if (enteredPassword.equals(AdminPassword)) {
+            System.out.println("Correct password, welcome ");
+            return true;
+        } else {
+            return false;
+        }
+
+    }
+
+    public static String getAdminpassword() {
+        return AdminPassword;
+    }
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+
+        while (authenticate(scanner) == false) {
+            System.out.println("Incorrect, please try again");
+
+        }
         int choice;
         do {
             System.out.println(
                     "Welcome to SCPM, Please choose an option: 1. Check Password Strength 2. Add a password entry 3. View current passwords 4. Exit");
-            choice = scanner.nextInt();
-            scanner.nextLine(); // Consume the newline character
+            if (scanner.hasNextInt()) {
+                choice = scanner.nextInt();
+                scanner.nextLine();
+            } else {
+                System.out.println("Invalid input. Please enter a number between 1 and 4.");
+                scanner.nextLine();
+                choice = 0;
+            }
 
             switch (choice) {
                 case 1:
