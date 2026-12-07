@@ -60,6 +60,7 @@ public class SCPM {
 
                     System.out.println("1. Delete password");
                     System.out.println("2.Exit");
+                    System.out.println("3. Find next entry");
 
                     deleteChoice = scanner.nextInt();
                     scanner.nextLine();
@@ -67,22 +68,27 @@ public class SCPM {
                         case 1:
                             deletePassword(entry, scanner);
                             return;
-                            
 
                         case 2:
                             System.out.println("Returning to main menu...");
                             return;
 
+                        case 3:
+                            break;
+
                         default:
                             System.out.println("Invalid option. Please try again");
                     }
 
-                } while (deleteChoice != 1 && deleteChoice != 2);
+                } while (deleteChoice != 1 && deleteChoice != 2 && deleteChoice != 3);
 
             }
         }
         if (!found) {
             System.out.println("No matching entries found");
+
+        } else {
+            System.out.println("No more entries found, returning to main menu...");
         }
 
     }
