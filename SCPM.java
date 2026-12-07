@@ -8,8 +8,6 @@ public class SCPM {
     // possibility of password being overwritten.
     private static final String AdminPassword = "H8lL0WorLD.";
 
-    
-
     // static variable - used to store all password entries for the program. Needs
     // to be static so addpassword can see it.
     static ArrayList<passwordEntry> passwordList = new ArrayList<>();
@@ -37,9 +35,9 @@ public class SCPM {
         System.out.println("Password for " + newEntry.getWebsite() + " saved successfully.");
     }
 
-    //method for searching specific entries by website
+    // method for searching specific entries by website
 
-    public static void searchPassword (Scanner scanner) {
+    public static void searchPassword(Scanner scanner) {
         System.out.println("Enter a website to search for:");
         String searchWebsite = scanner.nextLine();
         searchWebsite = searchWebsite.toLowerCase();
@@ -56,15 +54,48 @@ public class SCPM {
                 System.out.println("--------------------");
 
                 found = true;
+                int deleteChoice;
+
+                do {
+
+                    System.out.println("1. Delete password");
+                    System.out.println("2.Exit");
+
+                    deleteChoice = scanner.nextInt();
+                    scanner.nextLine();
+                    switch (deleteChoice) {
+                        case 1:
+                            deletePassword(entry, scanner);
+                            return;
+                            
+
+                        case 2:
+                            System.out.println("Returning to main menu...");
+                            return;
+
+                        default:
+                            System.out.println("Invalid option. Please try again");
+                    }
+
+                } while (deleteChoice != 1 && deleteChoice != 2);
+
             }
         }
         if (!found) {
             System.out.println("No matching entries found");
-        } 
-        
+        }
 
     }
-    
+
+    public static void deletePassword(passwordEntry entry, Scanner scanner) {
+        if (authenticate(scanner)) {
+            passwordList.remove(entry);
+            System.out.println("Password successfully deleted.");
+        } else {
+            System.out.println("Authentication failed. Password not deleted");
+        }
+    }
+
     // method where you input a password and it will evaluate its strength
     public static void strengthChecker(Scanner scanner) {
 
@@ -190,7 +221,7 @@ public class SCPM {
                 case 4:
                     System.out.println("Goodbye.");
                     break;
-                    
+
                 default:
                     System.out.println("Invalid option. Please try again.");
             }
