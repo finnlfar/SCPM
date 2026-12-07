@@ -8,31 +8,11 @@ public class SCPM {
     // possibility of password being overwritten.
     private static final String AdminPassword = "H8lL0WorLD.";
 
-    // this method is used to check the strength of the password, it will evaluate
-    // the passwords length and complexity. Each check will score either a 1 or a 0,
-    // with the total being maximum of 5. Anything 4 or above is strong, 2-3 is
-    // medium, and 1 or below is weak. There is a cutoff of 12 characters as a
-    // password above a 12 character limit is out of scope for my password manager.
+    
 
     // static variable - used to store all password entries for the program. Needs
     // to be static so addpassword can see it.
     static ArrayList<passwordEntry> passwordList = new ArrayList<>();
-
-    // uses a for loop to loop through the arraylist and display all entries
-    public static void viewPassword() {
-        if (passwordList.isEmpty()) {
-            System.out.println("No passwords stored");
-            return;
-        }
-
-        for (passwordEntry entry : passwordList) {
-            System.out.println("Website: " + entry.getWebsite());
-            System.out.println("Username: " + entry.getUsername());
-            System.out.println("Password: " + entry.getPassword());
-            System.out.println();
-        }
-
-    }
 
     // method where you add the password to an Arraylist
     public static void addPassword(Scanner scanner) {
@@ -57,6 +37,34 @@ public class SCPM {
         System.out.println("Password for " + newEntry.getWebsite() + " saved successfully.");
     }
 
+    //method for searching specific entries by website
+
+    public static void searchPassword (Scanner scanner) {
+        System.out.println("Enter a website to search for:");
+        String searchWebsite = scanner.nextLine();
+        searchWebsite = searchWebsite.toLowerCase();
+
+        boolean found = false;
+
+        for (passwordEntry entry : passwordList) {
+
+            if (entry.getWebsite().equals(searchWebsite)) {
+                System.out.println("--------------------");
+                System.out.println("Website: " + entry.getWebsite());
+                System.out.println("Username:" + entry.getUsername());
+                System.out.println("Password:" + entry.getPassword());
+                System.out.println("--------------------");
+
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("No matching entries found");
+        } 
+        
+
+    }
+    
     // method where you input a password and it will evaluate its strength
     public static void strengthChecker(Scanner scanner) {
 
@@ -159,7 +167,7 @@ public class SCPM {
         int choice;
         do {
             System.out.println(
-                    "Welcome to SCPM, Please choose an option: 1. Check Password Strength 2. Add a password entry 3. View current passwords 4. Exit");
+                    "Welcome to SCPM, Please choose an option: 1. Check Password Strength 2. Add a password entry 3. search password 4. exit");
             if (scanner.hasNextInt()) {
                 choice = scanner.nextInt();
                 scanner.nextLine();
@@ -177,11 +185,12 @@ public class SCPM {
                     addPassword(scanner);
                     break;
                 case 3:
-                    viewPassword();
+                    searchPassword(scanner);
                     break;
                 case 4:
                     System.out.println("Goodbye.");
                     break;
+                    
                 default:
                     System.out.println("Invalid option. Please try again.");
             }
