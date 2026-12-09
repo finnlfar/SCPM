@@ -6,7 +6,7 @@ public class SCPM {
 
     // Constant variable for initial log in. is a constant varaible to remove
     // possibility of password being overwritten.
-    private static final String AdminPassword = "H8lL0WorLD.";
+    private static final String adminPassword = "H8lL0WorLD.";
 
     // static variable - used to store all password entries for the program. Needs
     // to be static so addpassword can see it.
@@ -21,6 +21,10 @@ public class SCPM {
         // username user input
         System.out.println("Please enter the username you wish to store your login:");
         String username = scanner.nextLine();
+        while (website.isBlank()) {
+            System.out.println("Website cannot be empty. Please try again:");
+            website = scanner.nextLine();
+        }
 
         // password user input
         System.out.println("Please enter the password you wish to store your login:");
@@ -55,15 +59,21 @@ public class SCPM {
 
                 found = true;
                 int deleteChoice;
-
+                // once entry is found, optin given to delete entry or continue enhanced loop
                 do {
 
                     System.out.println("1. Delete password");
                     System.out.println("2.Exit");
                     System.out.println("3. Find next entry");
-
-                    deleteChoice = scanner.nextInt();
-                    scanner.nextLine();
+                    
+                    //pulled and adapted from main menu input validation
+                    if (scanner.hasNextInt()) {
+                        deleteChoice = scanner.nextInt();
+                        scanner.nextLine();
+                    } else {
+                        scanner.nextLine();
+                        deleteChoice = 0;
+                    }
                     switch (deleteChoice) {
                         case 1:
                             deletePassword(entry, scanner);
@@ -77,7 +87,7 @@ public class SCPM {
                             break;
 
                         default:
-                            System.out.println("Invalid option. Please try again");
+                            System.out.println("Invalid option. Please try again, using a number 1-3");
                     }
 
                 } while (deleteChoice != 1 && deleteChoice != 2 && deleteChoice != 3);
@@ -181,7 +191,7 @@ public class SCPM {
         System.out.println("Hello Admin, please enter your password");
         enteredPassword = scanner.nextLine();
 
-        if (enteredPassword.equals(AdminPassword)) {
+        if (enteredPassword.equals(adminPassword)) {
             System.out.println("Correct password, welcome ");
             return true;
         } else {
@@ -191,7 +201,7 @@ public class SCPM {
     }
 
     public static String getAdminpassword() {
-        return AdminPassword;
+        return adminPassword;
     }
 
     public static void main(String[] args) {
