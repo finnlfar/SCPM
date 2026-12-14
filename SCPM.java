@@ -191,7 +191,7 @@ public class SCPM {
 
         String enteredPassword;
 
-        System.out.println("Hello Admin, please enter your password");
+        System.out.println("Hello Admin, please enter your password (IT IS IN THE README.MD)");
         enteredPassword = scanner.nextLine();
 
         if (enteredPassword.equals(adminPassword)) {
