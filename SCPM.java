@@ -195,7 +195,7 @@ public class SCPM {
         enteredPassword = scanner.nextLine();
 
         if (enteredPassword.equals(adminPassword)) {
-            System.out.println("Correct password, welcome ");
+            System.out.println("Authentication successful");
             return true;
         } else {
             return false;
