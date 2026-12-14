@@ -9,8 +9,9 @@ public class SCPM {
     private static final String adminPassword = "H8lL0WorLD.";
 
     // static variable - used to store all password entries for the program. Needs
-    // to be static so addpassword can see it.
-    static ArrayList<passwordEntry> passwordList = new ArrayList<>();
+    // to be static to maintain single shared list of passwords available to static
+    // methods in SCPM.
+    static ArrayList<PasswordEntry> passwordList = new ArrayList<>();
 
     // method where you add the password to an Arraylist
     public static void addPassword(Scanner scanner) {
@@ -31,7 +32,7 @@ public class SCPM {
         String password = scanner.nextLine();
 
         // Creates a new passwordEntry object using the entered values
-        passwordEntry newEntry = new passwordEntry(website, username, password);
+        PasswordEntry newEntry = new PasswordEntry(website, username, password);
 
         // Stores new object in arraylist
         passwordList.add(newEntry);
@@ -48,7 +49,7 @@ public class SCPM {
 
         boolean found = false;
 
-        for (passwordEntry entry : passwordList) {
+        for (PasswordEntry entry : passwordList) {
 
             if (entry.getWebsite().equals(searchWebsite)) {
                 System.out.println("--------------------");
@@ -65,8 +66,8 @@ public class SCPM {
                     System.out.println("1. Delete password");
                     System.out.println("2.Exit");
                     System.out.println("3. Find next entry");
-                    
-                    //pulled and adapted from main menu input validation
+
+                    // pulled and adapted from main menu input validation
                     if (scanner.hasNextInt()) {
                         deleteChoice = scanner.nextInt();
                         scanner.nextLine();
@@ -103,7 +104,7 @@ public class SCPM {
 
     }
 
-    public static void deletePassword(passwordEntry entry, Scanner scanner) {
+    public static void deletePassword(PasswordEntry entry, Scanner scanner) {
         if (authenticate(scanner)) {
             passwordList.remove(entry);
             System.out.println("Password successfully deleted.");
@@ -183,7 +184,7 @@ public class SCPM {
     }
 
     // A password managers inherent quality should be security, adding at the very
-    // least a password is a form of authentication via a possession factor.
+    // least a password is a form of authentication via a knowledge factor.
     public static boolean authenticate(Scanner scanner) {
 
         String enteredPassword;
