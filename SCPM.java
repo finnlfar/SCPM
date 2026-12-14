@@ -19,13 +19,15 @@ public class SCPM {
         System.out.println("Please enter the website you wish to store your login:");
         String website = scanner.nextLine();
 
-        // username user input
-        System.out.println("Please enter the username you wish to store your login:");
-        String username = scanner.nextLine();
         while (website.isBlank()) {
             System.out.println("Website cannot be empty. Please try again:");
             website = scanner.nextLine();
         }
+
+        // username user input
+        System.out.println("Please enter the username you wish to store your login:");
+        String username = scanner.nextLine();
+        
 
         // password user input
         System.out.println("Please enter the password you wish to store your login:");
